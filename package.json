@@ -1,0 +1,14 @@
+{
+  "name": "physics-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Nineteen reproducible experiments in statistical mechanics, quantum physics and inverse problems.",
+  "scripts": {
+    "start": "node serve.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
