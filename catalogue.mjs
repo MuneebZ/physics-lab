@@ -1,0 +1,21 @@
+export const experiments = [
+  ['time-reversal', 'Time reversal', 'Reversibility'],
+  ['langevin', 'Langevin motion', 'Brownian motion'],
+  ['probability', 'Probability landscapes', 'Diffusion'],
+  ['phase-separation', 'Phase separation', 'Cahn-Hilliard dynamics'],
+  ['phase-space', 'Phase space', 'Hamiltonian dynamics'],
+  ['oscillator-bath', 'Oscillator bath', 'Coupled oscillators'],
+  ['maxwells-demon', 'Maxwell’s demon', 'Information and entropy'],
+  ['aggregation', 'Aggregation', 'Growth by diffusion'],
+  ['stochastic-heat', 'Stochastic heat', 'Stochastic PDEs'],
+  ['greens-functions', 'Green’s functions', 'Many-body physics'],
+  ['matsubara', 'Matsubara Green’s functions', 'Imaginary time'],
+  ['quantum-monte-carlo', 'Quantum Monte Carlo', 'Path integrals'],
+  ['ising-defect', 'The Ising defect', 'Boundary physics'],
+  ['critical-exponents', 'Critical exponents', 'Universality'],
+  ['fredholm', 'Fredholm equations', 'Integral equations'],
+  ['regularisation', 'Numerical regularisation', 'Inverse problems'],
+  ['fluorescence', 'After the flash', 'Biophysics & conservation'],
+  ['affleck-dine', 'Affleck-Dine baryogenesis', 'Baryogenesis'],
+  ['leptogenesis', 'Leptogenesis', 'Early universe']
+]

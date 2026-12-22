@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Physics Lab · Muneeb Zafar</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/viewer.css">
+  <script type="module" src="/viewer.mjs"></script>
+</head>
+<body>
+  <header>
+    <strong>Physics Lab<span>.</span></strong>
+    <label>Experiment <select id="experiment"></select></label>
+  </header>
+  <main>
+    <p id="topic"></p>
+    <h1 id="title">Physics Lab</h1>
+    <p id="question"></p>
+    <div class="bench">
+      <div>
+        <canvas aria-describedby="caption" role="img" hidden></canvas>
+        <form aria-label="Simulation controls"></form>
+        <div class="strip"><span id="result"></span><button id="play" hidden>Play</button><button id="reset" hidden>Reset</button></div>
+        <p id="caption"></p>
+      </div>
+      <article>
+        <p id="intro"></p>
+        <div id="layers"></div>
+        <h2>Explain it back</h2><p id="challenge"></p>
+        <h2>Further reading</h2><div id="sources"></div>
+      </article>
+    </div>
+    <noscript>The local viewer needs JavaScript. Run the numerical examples in the model files with Node.js.</noscript>
+  </main>
+  <footer>Muneeb Zafar · Physics Lab</footer>
+</body>
+</html>
