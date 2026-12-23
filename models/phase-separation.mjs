@@ -28,6 +28,29 @@ export function step({field:f,mu},a,n=1) {
     for (let i=0;i<size;i++) f[i]+=dt*lap(mu,i)
   }
 }
+// Step to any moment. A copy every 100 steps means going back doesn't start from nothing.
+export function timeline() {
+  let state, frame=0, key, saved
+  return (mean,a,target)=>{
+    const id=mean+'/'+a
+    if (id!==key) {
+      key=id
+      state=mixture(mean)
+      frame=0
+      saved=[]
+    } else if (target<frame) {
+      frame=100*Math.floor(target/100)
+      state.field.set(saved[frame/100])
+    }
+    while (frame<target) {
+      if (frame%100===0) saved[frame/100]??=state.field.slice()
+      const n=Math.min(target-frame,100-frame%100)
+      step(state,a,n)
+      frame+=n
+    }
+    return state
+  }
+}
 export function measure({field:f},a) {
   let mean=0, energy=0
   for (let i=0;i<size;i++) {
@@ -37,7 +60,8 @@ export function measure({field:f},a) {
   return {mean:mean/size,energy:energy/size}
 }
 function create() {
-  let state, frame=0, key, texture, pixels
+  const at=timeline()
+  let state, texture, pixels
   const zoom=4, width=nx*zoom, height=ny*zoom
   // Interpolate for the picture only. All measurements use the original grid.
   function paint(ctx,w,h,f) {
@@ -71,14 +95,7 @@ function create() {
     ctx.drawImage(texture.canvas,(w-width*s)/2,(h-height*s)/2,width*s,height*s)
   }
   return {draw(ctx,w,h,{mean,depth},t) {
-    const id=mean+'/'+depth, target=Math.round(t*100)
-    if (id!==key || target<frame) {
-      key=id
-      state=mixture(mean)
-      frame=0
-    }
-    step(state,depth,target-frame)
-    frame=target
+    state=at(mean,depth,Math.round(t*100))
     paint(ctx,w,h,state.field)
     const obs=measure(state,depth)
     return 'Mean '+(Math.abs(obs.mean)<1e-9?'0.00':obs.mean.toFixed(2))+'  ·  Free energy / site '+obs.energy.toFixed(4)
@@ -88,7 +105,7 @@ export const lab = {
   question:'How do islands grow if neither ingredient can multiply?',
   intro:'Leave the average composition at zero and watch the channels widen. Then try 0.4 from the start. Which colour ends up in islands?',
   alt:'Light and dark show positive and negative composition. Orange marks the neighbourhood of zero. The opposite edges of the grid meet.',
-  duration:16, startTime:4.8, coverTime:7, fps:18,
+  duration:16, startTime:4.8, fps:18,
   controls:[
     {key:'mean',label:'Mean composition',min:-.4,max:.4,step:.05,value:0,unit:''},
     {key:'depth',label:'Quench depth',min:.4,max:1.2,step:.05,value:1,unit:''}
@@ -102,7 +119,7 @@ export const lab = {
   ],
   challenge:'Why would simply relaxing φ towards the nearest energy minimum break the conservation law?',
   sources:[
-    {title:'Cahn and Hilliard · Interfacial free energy',url:'https://doi.org/10.1063/1.1744102'},
+    {title:'Cahn and Hilliard · Free Energy of a Nonuniform System. I. Interfacial Free Energy',url:'https://doi.org/10.1063/1.1744102'},
     {title:'Bray · Theory of phase-ordering kinetics',url:'https://arxiv.org/abs/cond-mat/9501089'}
   ],
   create

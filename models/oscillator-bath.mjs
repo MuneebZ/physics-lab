@@ -88,7 +88,7 @@ export const lab = {
   question:'Can one oscillator lose energy if there’s no friction?',
   intro:'Set the coupling to zero. Bring it back to 1 and cut the chain to two neighbours per side.',
   alt:'Each dot moves vertically about the dotted line. Orange marks the mass that received the kick. The bars show energy at each site, scaled to the current peak. The percentages use the total energy.',
-  duration:40, startTime:6.3, coverTime:.6,
+  duration:40, startTime:6.3,
   controls:[
     {key:'coupling',label:'Coupling',min:0,max:3,step:.05,value:1,unit:''},
     {key:'neighbours',label:'Masses per side',min:2,max:24,step:1,value:16,unit:''}

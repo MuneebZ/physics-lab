@@ -11,7 +11,7 @@ const assets = new Map([
   ...experiments.map(([slug])=>['/models/'+slug+'.mjs','models/'+slug+'.mjs'])
 ])
 const types = {html:'text/html',css:'text/css',mjs:'text/javascript'}
-const host = '127.0.0.1', port = 4319
+const host = '127.0.0.1', port = Number(process.env.PORT) || 4319
 // Any other Host header is refused, so a website can't reach this server by pointing its name here.
 const hosts = new Set([host+':'+port,'localhost:'+port])
 createServer(async (request, response)=>{

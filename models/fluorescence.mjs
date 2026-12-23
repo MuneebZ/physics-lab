@@ -133,7 +133,7 @@ export const lab = {
   ],
   sources: [
     { title: 'Wilda et al. · Visualising varnish removal for conservation of paintings by fluorescence lifetime imaging (2023)', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10276100/#Fig2' },
-    { title: 'Related research by Privat et al. · Fluorescence lifetimes in individual microalgae (2025)', url: 'https://doi.org/10.1021/acsomega.5c04304' }
+    { title: 'Privat et al. · Data-Driven Analysis of Fluorescence Lifetime Imaging Experiments: Unraveling the Signal/Stress Relationship of Polluted Microalgae Cells with Machine Learning (2025)', url: 'https://doi.org/10.1021/acsomega.5c04304' }
   ],
   create() {
     const inner = photons(1639, false)

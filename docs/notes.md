@@ -19,7 +19,7 @@ The pre-release review found two issues worth preserving in tests. The gate init
 
 ## 23 December 2026 · Corrections
 
-No equation or numerical result changed. The oscillator bath now plays from the moment of the kick, so you can watch the energy leave the centre. Time reversal draws its wall. The critical exponent reading responds to the trial exponent and the Affleck-Dine graph has a scale. Sentences that promised something the plot didn’t show, and source titles that had been paraphrased, now match. The merger label and every drawing are covered by tests.
+No equation or numerical result changed. You can now drag the oscillator bath back to the kick and watch the energy leave the centre. Time reversal draws its wall. The critical exponent reading responds to the trial exponent and the Affleck-Dine graph has a scale. Sentences that promised something the plot didn’t show, and source titles that had been paraphrased, now match. Phase separation keeps a copy of its field every 100 steps, so stepping back no longer starts the calculation again. Tests now cover the merger label, the local server and what each plot draws at both ends of its sliders.
 
 ## Limits
 

@@ -59,7 +59,7 @@ The first column is the maximum angular error in degrees. The second is the root
 
 ## Numerical checks
 
-The [test suite](test/) compares models with analytic solutions, conserved quantities and reproducible numerical cases. It also draws every plot at both ends of every slider. For example, the oscillator has an independent finite-grid trace, the periodic mixture conserves its mean and the inverse models can be checked against Fourier coefficients. The random seed stays fixed where a comparison needs the same noise.
+The [test suite](test/) compares models with analytic solutions, conserved quantities and reproducible numerical cases. For example, the oscillator has an independent finite-grid trace, the periodic mixture conserves its mean and the inverse models can be checked against Fourier coefficients. The random seed stays fixed where a comparison needs the same noise. The suite also draws every plot at both ends of every slider.
 
 These are teaching models. The harmonic oscillator uses direct Gaussian sampling. The Ising critical curve uses an exact equilibrium solution. The fixed-feature integral model isolates a linear inverse problem. Its conclusions do not extend automatically to training a whole transformer. Each experiment states the assumptions needed to interpret its plots.
 

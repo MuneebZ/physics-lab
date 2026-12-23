@@ -87,7 +87,7 @@ export const lab = {
   question:'How well do you have to reverse motion to get the past back?',
   intro:'Let the dots return. At the end, add one degree of error. Then try 12° with the longest flight. How much of the pattern survives?',
   alt:'The orange dots began at the centre. At five seconds every velocity reverses, each with its own random error up to the limit you set. The ring is the wall. The final reading compares each dot with its own starting point in units of the wall radius.',
-  duration:10, startTime:0, coverTime:1.2,
+  duration:10, startTime:0,
   controls:[
     {key:'error',label:'Maximum error',min:0,max:12,step:.1,value:0,unit:'°'},
     {key:'flight',label:'Flight time per leg',min:1,max:12,step:.5,value:4,unit:''}

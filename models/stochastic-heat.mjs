@@ -148,7 +148,7 @@ export const lab = {
   challenge: 'A friend thinks the jagged line is just a low-resolution screen. How would you use the two readings to test that idea?',
   title: 'Stochastic heat',
   question: 'Why does the height settle down as the slope gets rougher?',
-  intro: 'Pause the field. Set the frequency limit to 1, then raise it to 48. Which number grows faster?',
+  intro: 'Set the frequency limit to 1, then raise it to 48. Which number grows faster?',
   alt: 'The orange line shows temperature relative to the mean around a ring, unrolled from left to right. Silver lines recede into the past. The vertical scale adapts to fit.',
   controls: [
     {key:'cutoff', label:'Frequency limit', min:1, max:K, step:1, value:28, unit:''},
