@@ -54,6 +54,11 @@ function draw(ctx,w,h,{error,flight},t) {
   const scale=Math.min(w,h)*.475
   ctx.translate(w/2,h/2)
   const {points,miss}=echo(t,error,flight)
+  ctx.strokeStyle='#5c5c64'
+  ctx.lineWidth=1
+  ctx.beginPath()
+  ctx.arc(0,0,scale,0,Math.PI*2)
+  ctx.stroke()
   const trail=Math.min(.09,Math.abs(t-5),t)*flight/5
   ctx.lineCap='round'
   for (const accent of [false,true]) {
@@ -80,12 +85,12 @@ function draw(ctx,w,h,{error,flight},t) {
 }
 export const lab = {
   question:'How well do you have to reverse motion to get the past back?',
-  intro:'Let the dots return. At the end, add a single degree of error. How much of the pattern survives a longer flight?',
-  alt:'The orange dots began at the centre. At five seconds every velocity reverses, with the angular error you set. The final reading compares each dot with its own starting point in units of the wall radius.',
-  duration:10, startTime:0, coverTime:1.2,
+  intro:'Let the dots return. At the end, add one degree of error. Then try 12° with the longest flight. How much of the pattern survives?',
+  alt:'The orange dots began at the centre. At five seconds every velocity reverses, each with its own random error up to the limit you set. The ring is the wall. The final reading compares each dot with its own starting point in units of the wall radius.',
+  duration:10, startTime:0,
   controls:[
     {key:'error',label:'Maximum error',min:0,max:12,step:.1,value:0,unit:'°'},
-    {key:'flight',label:'Time per leg',min:1,max:12,step:.5,value:4,unit:''}
+    {key:'flight',label:'Flight time per leg',min:1,max:12,step:.5,value:4,unit:''}
   ],
   layers:[
     {title:'Play the film forwards',paragraphs:['I love how much this looks like running a recording backwards. At halfway the particles get one instruction. Turn round. From there the same laws carry them forwards for exactly as long as they travelled out.']},
@@ -98,7 +103,7 @@ export const lab = {
   sources:[
     {title:'UCL · Advanced topics in statistical mechanics',url:'https://www.homepages.ucl.ac.uk/~ucapijf/PHASMG228.html'},
     {title:'Integrable billiards and caustics · Lecture notes',url:'https://legacy-www.math.harvard.edu/archive/118r_spring_05/handouts/billiard.pdf'},
-    {title:'Scholarpedia · Loschmidt echo',url:'https://www.scholarpedia.org/article/Loschmidt_echo'}
+    {title:'Scholarpedia · Loschmidt echo, the quantum counterpart',url:'https://www.scholarpedia.org/article/Loschmidt_echo'}
   ],
   create:()=>({draw})
 }

@@ -67,14 +67,14 @@ function create() {
     ctx.beginPath()
     ctx.arc(0,0,.82,0,2*Math.PI)
     ctx.fill()
-    return n+' sites  ·  Radius '+radius.toFixed(1)
+    return n+(n===1?' site':' sites')+'  ·  Radius '+radius.toFixed(1)
   }}
 }
 export const lab = {
   question:'Why does a random walk grow branches?',
   intro:'Watch where the orange tips appear. Reduce the chance of sticking to 0.1 and compare the radius at the same number of sites.',
   alt:'A cluster grown one walker at a time. Orange marks the seed and the last 18 arrivals. The view zooms out as it grows. The radius counts lattice spacings to the furthest site.',
-  duration:12, startTime:2.4, coverTime:10, fps:20,
+  duration:12, startTime:2.4, fps:20,
   controls:[
     {key:'stick',label:'Chance of sticking',min:.1,max:1,step:.1,value:1,unit:''},
     {key:'seed',label:'Random seed',min:1,max:12,step:1,value:7,unit:''}
@@ -88,7 +88,7 @@ export const lab = {
   ],
   challenge:'If I only showed you the finished cluster, where would you put a detector to see the next arrival?',
   sources:[
-    {title:'Witten and Sander · A kinetic critical phenomenon',url:'https://doi.org/10.1103/PhysRevLett.47.1400'},
+    {title:'Witten and Sander · Diffusion-Limited Aggregation, a Kinetic Critical Phenomenon',url:'https://doi.org/10.1103/PhysRevLett.47.1400'},
     {title:'Witten and Sander · Diffusion-limited aggregation',url:'https://doi.org/10.1103/PhysRevB.27.5686'}
   ],
   create

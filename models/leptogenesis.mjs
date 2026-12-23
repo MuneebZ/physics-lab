@@ -97,7 +97,7 @@ function create() {
       ctx.textAlign = 'right'
       ctx.fillStyle = '#bbbcc3'
       ctx.fillText('z = M/T   →   cooler',x(end),h-7)
-      ctx.fillText('×1e-6 / z',x(end),44)
+      ctx.fillText('×10⁻⁶ per unit z',x(end),44)
 
       const stride = Math.max(1, Math.floor(bins.length/span))
       const paths = []
@@ -131,7 +131,7 @@ function create() {
       }
       // Area ratio. The late production tail fits below this dial.
       if (final.produced > 0) {
-        const cx=x(18.6), cy=y(2.06), r=Math.min(span*.123,height*.23)
+        const cx=x(18.6), cy=y(2.06), r=Math.max(4,Math.min(span*.123,height*.23))
         const fraction = final.A/final.produced
         ctx.translate(cx,cy)
         ctx.fillStyle = '#101014'
@@ -184,7 +184,7 @@ export const lab = {
     ]},
     {title:'Turn the reaction round',paragraphs:[
       'Read left to right as the Universe cools. The horizontal coordinate z divides the heavy neutrino mass M by temperature T in energy units. The decay parameter K compares the resting decay width with the expansion rate at T = M.',
-      'Faster decays also mean faster inverse reactions. These rebuild heavy neutrinos and tend to erase a lepton excess, a process called washout. Late contributions face less washout. Turn the bias down by half and the areas halve together.'
+      'Faster decays also mean faster inverse reactions. These rebuild heavy neutrinos and tend to erase any lepton imbalance, a process called washout. Late contributions face less washout. Turn the bias down by half and the areas halve together.'
     ]},
     {title:'Follow two abundances',paragraphs:[
       'Track the number N of heavy neutrinos and the asymmetry A = B−L in a growing volume that initially held one photon. At z = 0.02 we set N to thermal equilibrium and A to zero. Primes denote derivatives with respect to z.',

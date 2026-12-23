@@ -73,7 +73,7 @@ function draw(ctx,w,h,{age,distance}) {
 
 export const lab = {
   question:'When do two sources start to look like one?',
-  intro:'Slide time forward until the dip in the orange curve disappears. Double the distance between sources and try again.',
+  intro:'Slide time forward until the reading changes to one peak. The dip fades from view a little earlier. Double the separation and try again.',
   alt:'Contours show equal probability density. The orange curve cuts through both centres. Heights are relative to the highest point in each frame.',
   animated:false,
   controls:[
@@ -82,7 +82,7 @@ export const lab = {
   ],
   layers:[
     {title:'Two drops of ink',paragraphs:['Put two drops in still water. Wait long enough and someone walking into the room sees one patch. How many drops would they say you used? Each particle can diffuse independently and still produce that illusion.']},
-    {title:'Read the contours',paragraphs:['Follow one silver line. Every point on it has the same probability density. A single outer loop can surround two inner peaks, so counting outlines is a poor test. Look at the cut below. The dip in the middle is the clue.']},
+    {title:'Read the contours',paragraphs:['Follow one silver line. Every point on it has the same probability density. At late times the outer lines run off the plot. A single outer loop can surround two inner peaks, so counting outlines is a poor test. Look at the orange cut. The dip in the middle is the clue.']},
     {title:'Let a distribution move',paragraphs:['Start with two equally likely Gaussian clouds, each with width 0.5 per axis. They spread according to ∂p/∂t = D∇²p on an unbounded plane. With D = ½ their variance per axis grows as s² = ¼ + t. The plot samples that exact solution.']},
     {title:'Find the merger',paragraphs:['The centres sit at x = ±a, half the separation. On the centre line, p(x,0) is proportional to exp(−x²/(2s²)) cosh(ax/s²). The second derivative at zero has the sign of a² − s². The valley closes at t = a² − ¼.']},
     {title:'How much history is left?',paragraphs:['Beyond the merger the peak count has lost a clue. The second moments still remember it. The variance along x is s² + a² and along y it is s². Under these assumptions their difference reveals the original separation.','An unknown anisotropic source could leave a similar signature. The inference depends on what you already know about the preparation.']}
@@ -90,7 +90,7 @@ export const lab = {
   challenge:'Can you draw a single contour enclosing both sources while the probability density still has two maxima?',
   sources:[
     {title:'David Tong · Diffusion and the Fokker-Planck equation',url:'https://www.damtp.cam.ac.uk/user/tong/kintheory/'},
-    {title:'Reschenhofer · When two Gaussian peaks merge, appendix',url:'https://jse.amstat.org/v9n1/reschenhofer.html'}
+    {title:'Reschenhofer · The Bimodality Principle, appendix',url:'https://jse.amstat.org/v9n1/reschenhofer.html'}
   ],
   create:()=>({draw})
 }

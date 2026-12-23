@@ -138,7 +138,7 @@ function create() {
       label(m.toFixed(2),left-7,A(m),'right')
       rule(A(m),'#313135')
     }
-    label('8',left,h-9,'center')
+    label('8 paths',left,h-9)
     label(count + ' paths',right,h-9,'right')
     ctx.beginPath()
     values.forEach((value,j) => ctx.lineTo(left+width*j/(values.length-1),A(value)))
@@ -177,7 +177,7 @@ export const lab = {
     ] },
     { title:'What counts as a sample?', paragraphs:[
       'Square each position on a loop and average over its P slices, counting the repeated endpoint once. That gives one measurement. Average those measurements over N independently sampled paths.',
-      'The ± reading is the standard deviation of these measurements divided by √N. Neighbouring points on the same path are correlated. Treating all NP points as independent would typically understate the uncertainty.'
+      'The ± reading is the standard deviation of these measurements divided by √N. Neighbouring points on the same path are correlated. Treating all NP points as independent would typically understate the uncertainty. With only 16 paths at high temperature, the ± is itself a rough estimate.'
     ] },
     { title:'Sampling the action', paragraphs:[
       'Set mass, angular frequency, ℏ and k_B to 1. With δ = β/P, approximate the Euclidean action by S = ½ Σⱼ [(xⱼ₊₁ − xⱼ)²/δ + δ xⱼ²]. The path weight is proportional to exp(−S).',
@@ -190,8 +190,8 @@ export const lab = {
   ],
   challenge:'You have enough time to double either the path count or the slice count. Which two gaps on the graph would you check first?',
   sources:[
-    { title:'Moustafa & Schultz · Harmonic oscillator coordinates for path integral sampling (2024)', url:'https://arxiv.org/abs/2404.12551' },
-    { title:'Chin · Path integral Monte Carlo for the harmonic oscillator (2024)', url:'https://arxiv.org/abs/2406.20039' }
+    { title:'Moustafa & Schultz · Harmonic oscillator staging coordinates for efficient path integral simulations of quantum oscillators and crystals (2024)', url:'https://arxiv.org/abs/2404.12551' },
+    { title:'Chin · Analytical evaluations of the path integral Monte Carlo thermodynamic and Hamiltonian energies for the harmonic oscillator (2024)', url:'https://arxiv.org/abs/2406.20039' }
   ],
   create
 }

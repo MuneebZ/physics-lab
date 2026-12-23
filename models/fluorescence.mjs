@@ -118,8 +118,8 @@ export const lab = {
       'A lifetime is an average wait. Some photons from the shorter decay will still arrive surprisingly late.'
     ] },
     { title: 'From algae to The Last Supper', paragraphs: [
-      'I worked on chlorophyll fluorescence in living algae at King’s. One of the lovelier places I’ve seen the same idea turn up is a late eighteenth-century painting of The Last Supper.',
-      'Christine Wilda and colleagues mapped traces of varnish as the painting was cleaned. They estimated fluorescence lifetimes across the surface. Look at Figure 2 in their paper. Our rose is an invented test pattern with illustrative lifetimes.'
+      'I worked on chlorophyll fluorescence in living algae at King’s. One of the lovelier places I’ve seen fluorescence lifetimes turn up is a late eighteenth-century painting of The Last Supper.',
+      'Christine Wilda and colleagues mapped traces of varnish as the painting was cleaned. They timed individual photons to estimate fluorescence lifetimes across the surface. Look at Figure 2 in their paper. Our rose is an invented test pattern with illustrative lifetimes.'
     ] },
     { title: 'Count the tail', paragraphs: [
       'For a single exponential decay with lifetime τ, the probability density of a photon arriving at time t ≥ 0 is exp(−t/τ) / τ. Integrate from the gate delay g to infinity and the fraction kept is exp(−g/τ).',
@@ -132,8 +132,8 @@ export const lab = {
     ] }
   ],
   sources: [
-    { title: 'Wilda et al. · Visualising varnish removal with fluorescence lifetime imaging (2023)', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10276100/#Fig2' },
-    { title: 'Related research by Privat et al. · Fluorescence lifetimes in individual microalgae (2025)', url: 'https://doi.org/10.1021/acsomega.5c04304' }
+    { title: 'Wilda et al. · Visualising varnish removal for conservation of paintings by fluorescence lifetime imaging (2023)', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10276100/#Fig2' },
+    { title: 'Privat et al. · Data-Driven Analysis of Fluorescence Lifetime Imaging Experiments: Unraveling the Signal/Stress Relationship of Polluted Microalgae Cells with Machine Learning (2025)', url: 'https://doi.org/10.1021/acsomega.5c04304' }
   ],
   create() {
     const inner = photons(1639, false)
@@ -151,7 +151,7 @@ export const lab = {
         ctx.restore()
         if (stacked) graph(ctx, 52, side + 36, w - 78, h - side - 65, gate, tau, time)
         else graph(ctx, w * .6, h * .23, w * .352, h * .54, gate, tau, time)
-        const percent = life => (100 * kept(gate, life)).toFixed(1) + '%'
+        const percent = life => { const p = 100 * kept(gate, life); return (p < 1 ? p.toPrecision(2) : p.toFixed(1)) + '%' }
         return 'Expected after gate · Silver ' + percent(fast) + ' · Orange ' + percent(tau)
       }
     }

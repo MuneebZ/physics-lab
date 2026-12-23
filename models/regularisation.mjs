@@ -147,7 +147,7 @@ export const lab = {
   ],
   challenge: 'You have a second set of readings from an independent sensor. How could you use them to check whether a small peak is real?',
   sources: [
-    { title: 'Hansen, Nagy & O’Leary · Regularisation by spectral filtering', url: 'https://epubs.siam.org/doi/10.1137/1.9780898718874.ch6' },
+    { title: 'Hansen, Nagy & O’Leary · Deblurring Images, chapter 6', url: 'https://epubs.siam.org/doi/10.1137/1.9780898718874.ch6' },
     { title: 'Hanke & Hansen · Regularisation methods for large-scale problems (PDF)', url: 'https://www.numerik.mathematik.uni-mainz.de/files/2015/12/survey.pdf' }
   ],
   create() { return { draw } }

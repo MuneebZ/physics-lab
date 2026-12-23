@@ -28,6 +28,29 @@ export function step({field:f,mu},a,n=1) {
     for (let i=0;i<size;i++) f[i]+=dt*lap(mu,i)
   }
 }
+// Step to any moment. A copy every 100 steps means going back doesn't start from nothing.
+export function timeline() {
+  let state, frame=0, key, saved
+  return (mean,a,target)=>{
+    const id=mean+'/'+a
+    if (id!==key) {
+      key=id
+      state=mixture(mean)
+      frame=0
+      saved=[]
+    } else if (target<frame) {
+      frame=100*Math.floor(target/100)
+      state.field.set(saved[frame/100])
+    }
+    while (frame<target) {
+      if (frame%100===0) saved[frame/100]??=state.field.slice()
+      const n=Math.min(target-frame,100-frame%100)
+      step(state,a,n)
+      frame+=n
+    }
+    return state
+  }
+}
 export function measure({field:f},a) {
   let mean=0, energy=0
   for (let i=0;i<size;i++) {
@@ -37,7 +60,8 @@ export function measure({field:f},a) {
   return {mean:mean/size,energy:energy/size}
 }
 function create() {
-  let state, frame=0, key, texture, pixels
+  const at=timeline()
+  let state, texture, pixels
   const zoom=4, width=nx*zoom, height=ny*zoom
   // Interpolate for the picture only. All measurements use the original grid.
   function paint(ctx,w,h,f) {
@@ -71,14 +95,7 @@ function create() {
     ctx.drawImage(texture.canvas,(w-width*s)/2,(h-height*s)/2,width*s,height*s)
   }
   return {draw(ctx,w,h,{mean,depth},t) {
-    const id=mean+'/'+depth, target=Math.round(t*100)
-    if (id!==key || target<frame) {
-      key=id
-      state=mixture(mean)
-      frame=0
-    }
-    step(state,depth,target-frame)
-    frame=target
+    state=at(mean,depth,Math.round(t*100))
     paint(ctx,w,h,state.field)
     const obs=measure(state,depth)
     return 'Mean '+(Math.abs(obs.mean)<1e-9?'0.00':obs.mean.toFixed(2))+'  ·  Free energy / site '+obs.energy.toFixed(4)
@@ -86,23 +103,23 @@ function create() {
 }
 export const lab = {
   question:'How do islands grow if neither ingredient can multiply?',
-  intro:'Set the average composition to zero and watch the channels widen. Try 0.4 from the start. Which colour ends up in islands?',
+  intro:'Leave the average composition at zero and watch the channels widen. Then try 0.4 from the start. Which colour ends up in islands?',
   alt:'Light and dark show positive and negative composition. Orange marks the neighbourhood of zero. The opposite edges of the grid meet.',
-  duration:16, startTime:4.8, coverTime:7, fps:18,
+  duration:16, startTime:4.8, fps:18,
   controls:[
     {key:'mean',label:'Mean composition',min:-.4,max:.4,step:.05,value:0,unit:''},
     {key:'depth',label:'Quench depth',min:.4,max:1.2,step:.05,value:1,unit:''}
   ],
   layers:[
-    {title:'Watch the boundaries',paragraphs:['Imagine oil and water just after a good shake. The ingredients have room to move, but neither can disappear. In this model the mixture can lower its energy by forming fewer, larger regions. Watch the orange lines shorten.']},
+    {title:'Watch the boundaries',paragraphs:['Imagine oil and water just after a good shake. The ingredients have room to move, but neither can disappear. In this model the mixture can lower its energy by forming fewer, larger regions. Once the regions have formed, watch the orange lines shorten.']},
     {title:'Start with a bias',paragraphs:['A roughly equal mix tends to make connected channels. Give one ingredient a head start and the minority can end up in droplets. The readout tracks the average composition even where the two colours meet.','Move the time control back to see the small fluctuations that started it all. Each setting uses the same initial variations.']},
     {title:'Why a mixture breaks up',paragraphs:['Let φ measure the local excess of one ingredient. The energy density (φ² − a)²/4 has two minima at ±√a. The quench sets a. A gradient penalty κ|∇φ|²/2 makes a sharp boundary expensive. The competition sets a preferred early length scale.']},
-    {title:'Follow the chemical potential',paragraphs:['The chemical potential is μ = φ³ − aφ − κ∇²φ. Material flows down its gradient, giving ∂φ/∂t = ∇²μ for unit mobility. Periodic boundaries conserve the mean. In the continuum dF/dt = −∫|∇μ|² dA ≤ 0.','Around a uniform mean m, a mode with wave number q grows at rate q²(a − 3m² − κq²). If a ≤ 3m², no infinitesimal mode grows. Try the shallowest quench at m = 0.4.']},
-    {title:'Interrogate the grid',paragraphs:['This is deterministic Model B, with no fluid flow or ongoing thermal noise. A five-point Laplacian on a 96 × 64 lattice advances by explicit Euler with Δt = 0.024, κ = 0.44. One playback second spans 100 steps.','Summed flux cancels discretely. Energy decrease needs a sufficiently small time step. Extracting a late-time growth exponent would also require larger grids and an interval before the box size matters.']}
+    {title:'Follow the chemical potential',paragraphs:['The chemical potential is μ = φ³ − aφ − κ∇²φ. Material flows down its gradient, giving ∂φ/∂t = ∇²μ for unit mobility. Periodic boundaries conserve the mean. In the continuum dF/dt = −∫|∇μ|² dA ≤ 0.','Around a uniform mean m, a mode with wave number q grows at rate q²(a − 3m² − κq²). If a ≤ 3m², no infinitesimal mode grows. Try the shallowest quench at m = 0.4. Just above the threshold, growth is too slow to see in this run.']},
+    {title:'Interrogate the grid',paragraphs:['This is deterministic Model B, with no fluid flow or ongoing thermal noise. A five-point Laplacian on a 96 × 64 lattice advances by explicit Euler with Δt = 0.024, κ = 0.44. One playback second spans 100 steps. At a = 1 the interface is only about one grid spacing wide, so the lattice lowers its energy by up to 7% and can pin flat boundaries.','Summed flux cancels discretely. Energy decrease needs a sufficiently small time step. Extracting a late-time growth exponent would also require larger grids and an interval before the box size matters.']}
   ],
   challenge:'Why would simply relaxing φ towards the nearest energy minimum break the conservation law?',
   sources:[
-    {title:'Cahn and Hilliard · Interfacial free energy',url:'https://doi.org/10.1063/1.1744102'},
+    {title:'Cahn and Hilliard · Free Energy of a Nonuniform System. I. Interfacial Free Energy',url:'https://doi.org/10.1063/1.1744102'},
     {title:'Bray · Theory of phase-ordering kinetics',url:'https://arxiv.org/abs/cond-mat/9501089'}
   ],
   create

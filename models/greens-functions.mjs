@@ -163,7 +163,7 @@ export const lab = {
   ],
   sources: [
     { title: 'Schött et al. · Analytic continuation by averaging Padé approximants, section II (2016)', url: 'https://arxiv.org/abs/1511.03496' },
-    { title: 'Zhang & Gull · Minimal pole representation and controlled analytic continuation (2024)', url: 'https://arxiv.org/abs/2312.10576' }
+    { title: 'Zhang & Gull · Minimal pole representation and controlled analytic continuation of Matsubara response functions (2024)', url: 'https://arxiv.org/abs/2312.10576' }
   ],
   create() { return { draw } }
 }

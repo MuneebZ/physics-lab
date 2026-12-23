@@ -1,3 +1,5 @@
+// Save as stochastic-heat.mjs, then run in the same directory:
+// node --input-type=module -e "import {initial,measure} from './stochastic-heat.mjs'; console.log(measure(initial().modes,28,1))"
 // Real orthonormal sine/cosine basis on a ring of circumference 2π.
 // The constant mode is omitted, projecting out the Brownian spatial mean.
 const TAU = 2 * Math.PI
@@ -67,8 +69,6 @@ const rows = 64
 const delta = .002
 const seed = 501
 
-// Save as stochastic-heat.mjs, then run in the same directory:
-// node --input-type=module -e "import {initial,measure} from './stochastic-heat.mjs'; console.log(measure(initial().modes,28,1))"
 export function initial() {
   const state = processFor(seed)
   state.advance(1, 1, Infinity) // Draw from the exact stationary law.
@@ -148,7 +148,7 @@ export const lab = {
   challenge: 'A friend thinks the jagged line is just a low-resolution screen. How would you use the two readings to test that idea?',
   title: 'Stochastic heat',
   question: 'Why does the height settle down as the slope gets rougher?',
-  intro: 'Pause the field. Set the frequency limit to 1, then raise it to 48. Which number grows faster?',
+  intro: 'Set the frequency limit to 1, then raise it to 48. Which number grows faster?',
   alt: 'The orange line shows temperature relative to the mean around a ring, unrolled from left to right. Silver lines recede into the past. The vertical scale adapts to fit.',
   controls: [
     {key:'cutoff', label:'Frequency limit', min:1, max:K, step:1, value:28, unit:''},
@@ -157,7 +157,7 @@ export const lab = {
   layers: [
     {title:'A ring under the rain', paragraphs:[
       'Imagine a thin metal ring. Tiny random taps heat or cool it. Heat flows from a warmer patch to a cooler neighbour. Which effect wins?',
-      'Cut the ring at one point and lay it out flat. The ends of the orange line meet because they are the same point. A bump is a warm patch. Every silver line is an earlier reading of this same ring.'
+      'Cut the ring at one point and lay it out flat. The two ends of the orange line sit at the same height because they are the same point. A bump is a warm patch. Every silver line is an earlier reading of this same ring.'
     ]},
     {title:'A wrinkle in a wrinkle', paragraphs:[
       'Freeze time. At 1 you see one wave around the ring. At 2 you add a wave that fits twice around it. Keep going. Every new wave adds detail to the same frozen moment.',

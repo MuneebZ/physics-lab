@@ -38,7 +38,7 @@ function create() {
       key = m+'/'+coupling
       system = chain(m,coupling)
     }
-    const time = 12.6+2*t
+    const time = 2*t
     const {x,energy,total,centre} = system.at(time)
     const peak = Math.max(...energy)
     const pitch = (w-18)/x.length, r = Math.min(4.6,pitch*.3)
@@ -88,6 +88,7 @@ export const lab = {
   question:'Can one oscillator lose energy if there’s no friction?',
   intro:'Set the coupling to zero. Bring it back to 1 and cut the chain to two neighbours per side.',
   alt:'Each dot moves vertically about the dotted line. Orange marks the mass that received the kick. The bars show energy at each site, scaled to the current peak. The percentages use the total energy.',
+  duration:40, startTime:6.3,
   controls:[
     {key:'coupling',label:'Coupling',min:0,max:3,step:.05,value:1,unit:''},
     {key:'neighbours',label:'Masses per side',min:2,max:24,step:1,value:16,unit:''}
@@ -99,7 +100,7 @@ export const lab = {
     ]},
     {title:'Look for the return',paragraphs:[
       'The ends are fixed. A disturbance reflects back from them. Shorten the chain and you can see the centre pick up energy again much sooner.',
-      'The plot opens 12.6 time units after the kick. Each second advances the clock by two units. Moving a slider replays the new chain from the same kick at the current time.'
+      'The plot opens 12.6 time units after the kick. Drag playback to zero to see the kick itself. Each second advances the clock by two units. With 16 masses per side the first echo reaches the centre at about t = 50. Moving a slider replays the new chain from the same kick at the current time.'
     ]},
     {title:'Count the spring energy too',paragraphs:[
       'A unit mass starts at speed one, giving the chain ½ unit of energy. At a turning point a dot can be stationary and still have energy in its stretched spring.',
