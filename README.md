@@ -2,6 +2,8 @@
 
 **Muneeb Zafar** · [Download the collection](https://github.com/MuneebZ/physics-lab/archive/refs/heads/main.zip)
 
+A collection of some of my favourite work and material from my time studying Physics at King’s College London.
+
 I can put a cloud of particles back into its original arrangement by reversing every velocity. Let each particle miss that single turn by up to one degree and the reconstruction starts to fray. How close would you have to get to recover the past?
 
 Each of these 19 experiments begins with a prediction you can test. The same file contains the numerical model, an interactive plot, five levels of explanation and the references. The calculations run locally with no third-party packages.
@@ -57,7 +59,7 @@ The first column is the maximum angular error in degrees. The second is the root
 
 ## Numerical checks
 
-The [test suite](test/) compares models with analytic solutions, conserved quantities and reproducible numerical cases. For example, the oscillator has an independent finite-grid trace, the periodic mixture conserves its mean and the inverse models can be checked against Fourier coefficients. The random seed stays fixed where a comparison needs the same noise.
+The [test suite](test/) compares models with analytic solutions, conserved quantities and reproducible numerical cases. It also draws every plot at both ends of every slider. For example, the oscillator has an independent finite-grid trace, the periodic mixture conserves its mean and the inverse models can be checked against Fourier coefficients. The random seed stays fixed where a comparison needs the same noise.
 
 These are teaching models. The harmonic oscillator uses direct Gaussian sampling. The Ising critical curve uses an exact equilibrium solution. The fixed-feature integral model isolates a linear inverse problem. Its conclusions do not extend automatically to training a whole transformer. Each experiment states the assumptions needed to interpret its plots.
 
@@ -67,3 +69,7 @@ These are teaching models. The harmonic oscillator uses direct Gaussian sampling
 - [catalogue.mjs](catalogue.mjs) lists the viewer’s experiments. A URL fragment selects a model, for example [the local Monte Carlo experiment](http://127.0.0.1:4319/#quantum-monte-carlo).
 - [viewer.mjs](viewer.mjs) handles display, playback and controls. [serve.mjs](serve.mjs) serves a fixed list of local files on loopback.
 - [Decisions and checks](docs/notes.md) records the design choices and remaining limits.
+
+## Licence
+
+[MIT](LICENSE). Use it, change it and share it. Keep the copyright notice.

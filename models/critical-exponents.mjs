@@ -83,13 +83,15 @@ function draw(ctx, w, h, { exponent, ratio }) {
   }
   curve(reference,silver,[5,4])
   curve(model,orange,[])
-  return 'Critical T  ·  Equal ' + reference.tc.toFixed(3) + '  ·  ' + ratio + ':1 ' + model.tc.toFixed(3)
+  // How much the orange tail still changes over the last factor of ten in t. Exactly 1 means flat.
+  const tail = 10**exponent * model.magnetisation(1e-6)/model.magnetisation(1e-5)
+  return 'Tail ×' + tail.toFixed(3) + ' per decade  ·  Critical T, equal ' + reference.tc.toFixed(3) + ', ' + ratio + ':1 ' + model.tc.toFixed(3)
 }
 
 export const lab = {
   title: 'Critical exponents',
   question: 'Can two magnets lose their order at different temperatures and still obey the same power law?',
-  intro: 'Tune the trial exponent until both tails lie flat. Then weaken the links between rows by raising the ratio.',
+  intro: 'Tune the trial exponent until both tails lie flat. Then set the ratio to 1 and raise it slowly.',
   alt: 'Each step right takes you ten times closer to each magnet’s own transition. The dashed curve has equal bonds. Orange has stronger bonds along the rows. The height is magnetisation divided by a trial power of the distance.',
   animated: false,
   controls: [
@@ -98,7 +100,7 @@ export const lab = {
   ],
   layers:[
     { title:'What stays the same?', paragraphs:[
-      'I can make these magnets order at very different temperatures. Read the two numbers under the sliders. Then try to flatten the far ends of the curves with a single value of b.',
+      'I can make these magnets order at very different temperatures. Read the two critical temperatures under the sliders. Then try to flatten the far ends of the curves with a single value of b.',
       'Too large and both tip up. Too small and both fall away. At 0.125 they level off together, at different heights. That shared exponent is a glimpse of universality.'
     ] },
     { title:'Make rows of tiny magnets', paragraphs:[

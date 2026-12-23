@@ -127,7 +127,7 @@ export const lab = {
     ]},
     {title:'How a spin decides',paragraphs:[
       'Add the four neighbouring spins weighted by their bonds, omitting missing neighbours. Call this local field h. The heat-bath rule sets the spin to +1 with probability 1/(1 + exp(−2h/T)).',
-      'Colour the grid like a chessboard. We update one colour, then the other. That’s one Monte Carlo sweep. This procedure preserves the Boltzmann distribution. It can take many sweeps to approach it, especially near criticality. The counter measures computation, not physical seconds.'
+      'Colour the grid like a chessboard. We update one colour, then the other. That’s one Monte Carlo sweep. This procedure preserves the Boltzmann distribution. It can take many sweeps to approach it. Near criticality, large patches evolve slowly. At low temperature the two halves can settle in opposite directions and stay there, so a weak positive seam may show few matches for thousands of sweeps. The counter measures computation, not physical seconds.'
     ]},
     {title:'Fold a defect into a boundary',paragraphs:[
       'Imagine folding the left half over the right. Every point now carries two spins, one from each copy. The modified bonds that used to cross the middle now couple the two copies along a boundary.',
@@ -136,8 +136,8 @@ export const lab = {
     ]}
   ],
   sources: [
-    {title:'Oshikawa & Affleck · Defect lines in the Ising model (1996)',url:'https://doi.org/10.1103/PhysRevLett.77.2604'},
-    {title:'Oshikawa & Affleck · Boundary conformal field theory and the Ising defect (1997)',url:'https://doi.org/10.1016/S0550-3213(97)00219-8'}
+    {title:'Oshikawa & Affleck · Defect Lines in the Ising Model and Boundary States on Orbifolds (1996)',url:'https://doi.org/10.1103/PhysRevLett.77.2604'},
+    {title:'Oshikawa & Affleck · Boundary conformal field theory approach to the critical two-dimensional Ising model with a defect line (1997)',url:'https://doi.org/10.1016/S0550-3213(97)00219-8'}
   ],
   create
 }

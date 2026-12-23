@@ -137,7 +137,7 @@ export const lab = {
       'For finite periods the code changes to an angular coordinate and integrates the clock over 1,024 intervals. It interpolates the angle in time, then evaluates the energy contour directly. The shape is exact up to rounding. The timing is approximate.'
     ]}
   ],
-  challenge:'A friend says the orange dot just takes a shortcut through the middle of the eight. How would you use the clock to test that?',
+  challenge:'A friend says the dot just takes a shortcut through the middle of the eight. How would you use the period, just above and just below the barrier, to test that?',
   sources:[
     {title:'Feldman · Homoclinic orbits in a double well, p. 29',url:'https://www.math.utah.edu/~feldman/ODE-slides/ODE-slides4v2024.pdf#page=29'},
     {title:'ChaosBook · Hamiltonian dynamics, figure 7.1',url:'https://chaosbk.physics.gatech.edu/version14/chapters/ChaosBook.pdf#page=145'}

@@ -67,7 +67,7 @@ function create() {
 export const lab = {
   question:'Can a particle keep moving while its cloud stops spreading?',
   intro:'Take the trap strength down to zero. Watch the broken circle. Now put the trap back and follow the orange particle.',
-  alt:'One orange trail among 100 walkers. The dashed ring marks the predicted root mean square distance from the centre. Walkers outside the window still count.',
+  alt:'One orange trail among 100 walkers. The dashed ring marks the predicted root mean square distance from the centre. Walkers outside the window still count. With 100 of them, expect the measured radius to scatter by about 5% around theory. With no trap the ring outgrows the window.',
   duration:8, startTime:1.5, coverTime:2.8,
   controls:[
     {key:'trap',label:'Trap strength',min:0,max:3,step:.1,value:1,unit:''},

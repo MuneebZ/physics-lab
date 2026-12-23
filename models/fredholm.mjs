@@ -89,7 +89,7 @@ export const lab = {
   ],
   layers: [
     { title: 'Where did the ripple go?', paragraphs: [
-      'I added six ripples to a smooth curve. Each peak sits 0.6 above the original. At a width of 10%, the biggest change you can see in the numbers below is less than 0.0005.',
+      'I added six ripples to a smooth curve. Each peak sits 0.6 above the original. At a width of 10%, the Δ on the output plot falls below 0.0005.',
       'Leave the width there and turn the ripple count down to one. The change comes back into view. Its height in the weights was exactly the same all along.'
     ] },
     { title: 'An average around a ring', paragraphs: [
@@ -105,13 +105,13 @@ export const lab = {
       'Gelß and colleagues study a related continuous formulation for shallow networks. In end-to-end transformer training the features can change too. This experiment cannot tell us how a whole transformer learns or whether it generalises.'
     ] },
     { title: 'Unique, yet unstable', paragraphs: [
-      'The feature is a unit-area Gaussian wrapped around the ring. With standard deviation s in turns, a Fourier mode of k cycles gets multiplied by σₖ = exp(−2π²s²k²). The output gap peaks at 0.6σₖ. The plot evaluates this integral analytically.',
+      'The feature is a unit-area Gaussian wrapped around the ring. With standard deviation s in turns (a width of 6% means s = 0.06), a Fourier mode of k cycles gets multiplied by σₖ = exp(−2π²s²k²). The output gap peaks at 0.6σₖ. The plot evaluates this integral analytically.',
       'All σₖ are positive. Exact knowledge of the entire output uniquely determines the weights in L². Yet σₖ tends to zero as k grows, so dividing by it can magnify an arbitrarily small error. The inverse on the range is unbounded. Finitely many point samples cannot identify arbitrary L² weights without further assumptions.'
     ] }
   ],
   challenge: 'If two curves agree to three decimal places, what else would you need to know before trusting the recovered weights?',
   sources: [
-    { title: 'Gelß, Issagali & Kornhuber · Fredholm integral equations and neural network training', url: 'https://arxiv.org/abs/2303.05262' },
+    { title: 'Gelß, Issagali & Kornhuber · Fredholm integral equations for function approximation and the training of neural networks', url: 'https://arxiv.org/abs/2303.05262' },
     { title: 'Jordan Bell · The heat kernel on the torus, section 1', url: 'https://jordanbell.info/LaTeX/mathematics/heatkerneltorus/' }
   ],
   create() { return { draw } }

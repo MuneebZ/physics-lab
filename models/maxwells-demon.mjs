@@ -117,7 +117,7 @@ export const lab = {
   layers:[
     {title:'Give the door a job',paragraphs:[
       'Start with 36 fast and 36 slow particles in each chamber. Put a doorkeeper at the gap. It can let a particle through or make it bounce back. A fast particle belongs on the right, a slow one on the left.',
-      'The score starts at 72. You’re seeing the gas one time unit in. Moving a slider replays the same launch up to the same instant with a different door.'
+      'The score starts at 72. The plot opens one time unit after launch, when the default gate has already reached 91. Each second adds 0.22 time units. Moving a slider replays the same launch up to the same instant with a different door.'
     ]},
     {title:'A coin toss at the door',paragraphs:[
       'At 100% accuracy every decision either improves the score or leaves it alone. With a narrow opening, a particle can hit the partition many times before the doorkeeper gets a look.',
@@ -133,14 +133,14 @@ export const lab = {
     ]},
     {title:'Where the second law enters',paragraphs:[
       'The drawing gives the gate a perfect mechanism for free. A physical version needs a controller with its own state. To run a cycle, you have to account for what becomes of the information in that state.',
-      'Resetting one independent, unbiased bit in a symmetric memory coupled to a bath at temperature T costs at least k_B T ln 2 of heat to the bath on average in the ideal limit. Correlations and available side information matter. Multiplying the reading count by that number would assume far more than this experiment measures.'
+      'Resetting one independent, unbiased bit in a symmetric memory coupled to a bath at temperature T costs at least k_B T ln 2 of heat to the bath on average, a bound approached only in the ideal slow limit. Correlations and available side information matter. Multiplying the reading count by that number would assume far more than this experiment measures.'
     ]}
   ],
   challenge:'The chambers have separated and the gas still has 180 units of energy. What else would you need to inspect to test the second law?',
   sources:[
     {title:'APS Physics · The demon is in the details',url:'https://physics.aps.org/articles/v2/s63'},
-    {title:'Kumar et al. · Sorting ultracold atoms with feedback',url:'https://www.nature.com/articles/s41586-018-0458-7'},
-    {title:'Bérut et al. · Experimental test of Landauer’s principle',url:'https://www.nature.com/articles/nature10872'}
+    {title:'Kumar et al. · Sorting ultracold atoms in a three-dimensional optical lattice in a realization of Maxwell’s demon',url:'https://www.nature.com/articles/s41586-018-0458-7'},
+    {title:'Bérut et al. · Experimental verification of Landauer’s principle linking information and thermodynamics',url:'https://www.nature.com/articles/nature10872'}
   ],
   create
 }

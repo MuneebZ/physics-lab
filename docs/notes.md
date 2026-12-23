@@ -17,4 +17,10 @@ I chose small, inspectable examples so a reader can repeat a calculation, change
 
 The pre-release review found two issues worth preserving in tests. The gate initially reused random draws for different events. The two-cloud model rounded the merger time so much that the label could contradict the plot. Both have been corrected.
 
+## 23 December 2026 · Corrections
+
+No equation or numerical result changed. The oscillator bath now plays from the moment of the kick, so you can watch the energy leave the centre. Time reversal draws its wall. The critical exponent reading responds to the trial exponent and the Affleck-Dine graph has a scale. Sentences that promised something the plot didn’t show, and source titles that had been paraphrased, now match. The merger label and every drawing are covered by tests.
+
+## Limits
+
 The collection is intended for teaching. Automated checks and independent software reviews do not establish experimental validity or substitute for academic peer review. No research data or observational images are included.

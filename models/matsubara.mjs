@@ -111,7 +111,7 @@ export const lab = {
   layers: [
     {title:'One step, two answers', paragraphs:[
       'At level zero, trace the silver line from the left. Just before zero it sits at +½. Immediately afterwards it sits at −½. How close can you get with smooth waves?',
-      'One pair gives a sine wave. At 32 pairs the shoulder looks almost flat. The orange dot at zero hasn’t moved an inch.'
+      'One pair gives a sine wave. At 32 pairs the middle of each plateau looks almost flat, but a thin spike still hugs the jump. The orange dot at zero hasn’t moved an inch.'
     ]},
     {title:'A seat for one', paragraphs:[
       'One fermion can occupy this state. Just before zero we ask how likely it is that we can remove one. Just after zero we ask whether there is space to add one. The convention for the second answer gives it a minus sign.',

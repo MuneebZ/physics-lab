@@ -144,7 +144,9 @@ function create() {
       ctx.lineTo(X(point),y+half)
       stroke(ctx,'#ffffff60')
       ctx.fillStyle = silver
-      ctx.fillText('0',x,y+half+14)
+      ctx.fillText('t = 0',x,y+half+14)
+      ctx.fillText('0.5',x+3,Y(.5)+4)
+      ctx.fillText('−0.5',x+3,Y(-.5)+4)
       ctx.textAlign = 'right'
       ctx.fillText('t = 36',x+width,y+half+14)
       ctx.restore()
@@ -188,7 +190,7 @@ export const lab = {
     ]}
   ],
   sources:[
-    {title:'Bettoni & Rubio · Quintessential Affleck-Dine baryogenesis (2018)',url:'https://arxiv.org/abs/1805.02669'},
+    {title:'Bettoni & Rubio · Quintessential Affleck-Dine baryogenesis with non-minimal couplings (2018)',url:'https://arxiv.org/abs/1805.02669'},
     {title:'Davidson, Nardi & Nir · Leptogenesis (2008)',url:'https://arxiv.org/abs/0802.2962'}
   ],
   create

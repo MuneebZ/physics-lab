@@ -67,7 +67,7 @@ function create() {
     ctx.beginPath()
     ctx.arc(0,0,.82,0,2*Math.PI)
     ctx.fill()
-    return n+' sites  ·  Radius '+radius.toFixed(1)
+    return n+(n===1?' site':' sites')+'  ·  Radius '+radius.toFixed(1)
   }}
 }
 export const lab = {
